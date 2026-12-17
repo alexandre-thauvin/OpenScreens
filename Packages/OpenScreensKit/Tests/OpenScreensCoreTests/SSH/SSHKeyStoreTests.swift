@@ -118,11 +118,10 @@ extension SSHTests {
             let (store, keychain) = Self.storeInKeychain()
             let saved = try store.add(name: "Laptop", key: .generateEd25519())
 
-            // It follows the user to their other devices, and can be read
-            // on any of them only with the device unlocked.
+            // Fork (alex): it stays on this device, readable only while it is unlocked.
             let item = try #require(keychain.item("sshkey.\(saved.id.uuidString)", in: .dataProtection))
-            #expect(item.isSynchronizable == true)
-            #expect(item.accessibility == kSecAttrAccessibleWhenUnlocked as String)
+            #expect(item.isSynchronizable == false)
+            #expect(item.accessibility == kSecAttrAccessibleWhenUnlockedThisDeviceOnly as String)
         }
 
         @Test func renamingAKeyThatCannotBeSavedAgainKeepsTheKey() throws {
