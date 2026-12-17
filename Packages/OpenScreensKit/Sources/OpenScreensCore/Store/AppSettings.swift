@@ -150,7 +150,8 @@ public final class AppSettings {
             .compactMap(ToolbarItemKind.init(rawValue:)) ?? ToolbarItemKind.defaultItems
         customShortcuts = Self.readCodable(defaults, Key.customShortcuts) ?? []
         requiresAuthentication = defaults.bool(forKey: Key.requiresAuthentication)
-        syncsWithICloud = defaults.object(forKey: Key.syncsWithICloud) as? Bool ?? true
+        // Fork (alex): no iCloud sync of the library by default (the store is nil anyway).
+        syncsWithICloud = defaults.object(forKey: Key.syncsWithICloud) as? Bool ?? false
         tailscaleEnabled = defaults.object(forKey: Key.tailscaleEnabled) as? Bool ?? true
         tailnet = defaults.string(forKey: Key.tailnet) ?? "-"
         hidesOfflineTailscaleDevices = defaults.bool(forKey: Key.hidesOfflineTailscale)

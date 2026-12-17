@@ -102,7 +102,7 @@ struct AppSettingsTests {
             RemoteShortcut(name: "Console", modifiers: [.control, .option], key: .function(2)),
         ]
         settings.requiresAuthentication = true
-        settings.syncsWithICloud = false
+        settings.syncsWithICloud = true
         settings.tailscaleEnabled = false
         settings.tailnet = "example.org"
         settings.hidesOfflineTailscaleDevices = true
@@ -130,7 +130,7 @@ struct AppSettingsTests {
         #expect(settings.toolbarItems == ToolbarItemKind.defaultItems)
         #expect(settings.customShortcuts.isEmpty)
         #expect(!settings.requiresAuthentication)
-        #expect(settings.syncsWithICloud)
+        #expect(!settings.syncsWithICloud)
         #expect(settings.tailscaleEnabled)
         #expect(settings.tailnet == "-")
         #expect(!settings.hidesOfflineTailscaleDevices)
@@ -290,7 +290,7 @@ struct AppSettingsTests {
         #expect(stored.object(forKey: "keepsSessionControlsVisible") as? Bool == true)
         #expect(stored.stringArray(forKey: "toolbarItems") == ["files", "keyboard", "statistics"])
         #expect(stored.object(forKey: "requiresAuthentication") as? Bool == true)
-        #expect(stored.object(forKey: "syncsWithICloud") as? Bool == false)
+        #expect(stored.object(forKey: "syncsWithICloud") as? Bool == true)
         #expect(stored.object(forKey: "tailscaleEnabled") as? Bool == false)
         #expect(stored.string(forKey: "tailnet") == "example.org")
         #expect(stored.object(forKey: "hidesOfflineTailscaleDevices") as? Bool == true)

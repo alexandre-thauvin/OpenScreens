@@ -247,7 +247,7 @@ struct KeychainStorageTests {
         #expect(keychain.item("strict", in: .dataProtection) == FakeKeychain.Item(
             data: Data("secret".utf8),
             isSynchronizable: false,
-            accessibility: kSecAttrAccessibleWhenUnlocked as String))
+            accessibility: kSecAttrAccessibleWhenUnlockedThisDeviceOnly as String))
 
         // An item that is already there keeps what it was first stored
         // with: only its value is replaced.

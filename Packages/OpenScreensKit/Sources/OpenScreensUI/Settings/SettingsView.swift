@@ -395,20 +395,7 @@ struct PrivacySettingsPane: View {
                 Text("Previews are small pictures of each computer's screen from your last session, shown in the library. They stay on this device.")
             }
 
-            Section {
-                Toggle("Sync Library with iCloud", isOn: $settings.syncsWithICloud)
-                if settings.syncsWithICloud {
-                    LabeledContent("Status") {
-                        Text(syncStatus)
-                            .foregroundStyle(.secondary)
-                            .multilineTextAlignment(.trailing)
-                    }
-                }
-            } header: {
-                Text("iCloud")
-            } footer: {
-                Text("Keeps your computers and groups the same on all your devices. Passwords are never part of that: they stay in your keychain, and travel between devices only through iCloud Keychain if you use it.")
-            }
+            // Fork (alex): iCloud library sync removed.
 
             Section {
                 Button("Export Library…", systemImage: "square.and.arrow.up") {

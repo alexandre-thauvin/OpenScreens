@@ -102,7 +102,8 @@ public final class AppModel {
         }
         self.sync = CloudSyncEngine(
             library: library,
-            store: isIsolated ? nil : UbiquitousKeyValueCloudStore())
+            // Fork (alex): the library never goes to iCloud.
+            store: nil)
         let support = SupportModel(settings: settings, isQuiet: isIsolated || Self.isDemonstration)
         self.support = support
         sessions.sessionCountsAsUse = { [support] duration in

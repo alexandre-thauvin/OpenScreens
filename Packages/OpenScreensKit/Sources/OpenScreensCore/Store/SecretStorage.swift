@@ -83,10 +83,15 @@ public struct KeychainStorage: SecretStorage {
         /// with the user at the device and at no other time.
         case whenUnlocked
 
-        fileprivate var attribute: CFString {
-            switch self {
-            case .afterFirstUnlock: kSecAttrAccessibleAfterFirstUnlock
-            case .whenUnlocked: kSecAttrAccessibleWhenUnlocked
+        /// `thisDeviceOnly` items are never backed up or migrated to another
+        /// device. iCloud Keychain items cannot be device-only, so it is only
+        /// used for items that do not synchronize.
+        fileprivate func attribute(thisDeviceOnly: Bool) -> CFString {
+            switch (self, thisDeviceOnly) {
+            case (.afterFirstUnlock, false): kSecAttrAccessibleAfterFirstUnlock
+            case (.afterFirstUnlock, true): kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
+            case (.whenUnlocked, false): kSecAttrAccessibleWhenUnlocked
+            case (.whenUnlocked, true): kSecAttrAccessibleWhenUnlockedThisDeviceOnly
             }
         }
     }
@@ -100,7 +105,8 @@ public struct KeychainStorage: SecretStorage {
 
     public init(
         service: String = "com.burakgon.openscreens",
-        synchronizes: Bool = true,
+        // Fork (alex): secrets stay on this device, never in iCloud Keychain.
+        synchronizes: Bool = false,
         accessibility: Accessibility = .afterFirstUnlock
     ) {
         self.init(
@@ -211,7 +217,7 @@ public struct KeychainStorage: SecretStorage {
         attributes[kSecValueData] = data
         if backend == .dataProtection {
             attributes[kSecAttrSynchronizable] = synchronizes
-            attributes[kSecAttrAccessible] = accessibility.attribute
+            attributes[kSecAttrAccessible] = accessibility.attribute(thisDeviceOnly: !synchronizes)
         }
         let added = items.add(attributes)
         // Something else stored the item between the two calls.
